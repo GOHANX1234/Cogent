@@ -1,0 +1,53 @@
+modules = ["nodejs-20", "web"]
+[agent]
+expertMode = true
+stack = "BEST_EFFORT_FALLBACK"
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+NEXTAUTH_SECRET = "ed9bda9dccee83efe6e871350c98885069bc0afc75dfadbc51e3fc2bb37f8715"
+AUTH_SECRET = "32833ef3b6d7ddf44a3c09f387e9cedb499c879734bddeb040f626abb88c91ee"
+AUTH_URL = "https://02506fd9-bb5d-4116-94ee-655d1a3ff824-00-d8i84tm9z8ia.sisko.replit.dev/"
+NEXTAUTH_URL = "https://02506fd9-bb5d-4116-94ee-655d1a3ff824-00-d8i84tm9z8ia.sisko.replit.dev/"
+NEXT_PUBLIC_CONVEX_URL = "https://superb-ptarmigan-632.convex.cloud"
+CONVEX_DEPLOYMENT = "prod:superb-ptarmigan-632"
+CONVEX_DEPLOY_KEY = "prod:superb-ptarmigan-632|eyJ2MiI6IjNiMzNlZTNlMGU3MTRjZjhiNGEzNDJhMzRiYzM3ZGY4In0="
+SMTP_EMAIL = "clerxchat@gmail.com"
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = "587"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
